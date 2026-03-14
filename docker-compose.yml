@@ -1,0 +1,24 @@
+﻿version: '3.8'
+services:
+  inventoryapi:
+    container_name: mainlinesheet
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5028:80"
+    networks:
+      - custom_net
+    environment:
+      JWT__KEY: your-very-strong-secret-key-at-least-32-chars-mainlinesheet
+      ConnectionStrings__MySqlConnection: Server=10.10.10.1;Port=3306;Database=pbainspection;Uid=key_server;Pwd=test5290;default command timeout=0;
+      ConnectionStrings__MySqlConnection2: Server=10.10.10.1;Port=3306;Database=rns_logs;Uid=rns_user;Pwd=12345;default command timeout=0;
+      ASPNETCORE_URLS: http://+:80
+      ASPNETCORE_ENVIRONMENT: Production
+
+networks:
+  custom_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.10.0/24  # ✅ Dải IP khác hoàn toàn với LAN công ty

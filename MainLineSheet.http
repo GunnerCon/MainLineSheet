@@ -1,0 +1,6 @@
+@MainLineSheet_HostAddress = http://localhost:5028
+
+GET {{MainLineSheet_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
